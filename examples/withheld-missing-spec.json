@@ -8,16 +8,23 @@
     {
       "type": "test_run",
       "result": "passing",
-      "generated_by": "human-reviewer"
+      "generated_by": "human-reviewer",
+      "ref": "https://example.invalid/ci/runs/1"
     },
     {
       "type": "fail_to_pass",
       "result": "fails_old_passes_new",
-      "check_generated_independently": true
+      "check_generated_independently": true,
+      "generated_by": "human-reviewer"
     },
     {
       "type": "boundary_coverage",
-      "covered": true
+      "covered": true,
+      "cases": [
+        "empty input",
+        "zero",
+        "invalid value"
+      ]
     }
   ]
 }

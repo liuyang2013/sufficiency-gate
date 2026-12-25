@@ -1,5 +1,73 @@
 # Changelog
 
+## 1.0.2 — 2026-12-25
+
+Fixes from two public GitHub trial issues against 1.0.1 (#1, #2).
+Rules version is now 1.0.2; receipts from earlier versions do not
+verify under 1.0.2.
+
+Issue #2 (crash + independence hole):
+
+- Weak-assertion double-count fixed: assertions are counted once each
+  via AST (`assert True` matched two textual patterns, ratio 2.0,
+  crashing scan on its own schema). Ratio is always 0–1; a half-weak
+  suite reports 0.50.
+- Fail-to-pass independence hole closed: explicit
+  `check_generated_independently: false` always wins; unknown/missing
+  provenance defaults to *not* independent; a check counts as an
+  independent oracle only when its recorded generator is demonstrably
+  different from the code/test generator.
+- Scan fail-to-pass now overlays the target's test files onto the
+  base/parent worktree and runs those tests there (same check, old vs
+  new code); whole-suite base result kept as additional info.
+- Greenfield `not_applicable` accepts `not_applicable_reason` enum
+  (`greenfield` | `new_module` | `no_prior_implementation`) and
+  synonymous free-text reasons, not only the literal word "greenfield".
+- Boundary evidence is detected from test code via AST
+  (boundary-named tests, literals 0/-1/None/""/[]/large values);
+  comments, string fixtures, `boundary_coverage` field names, and
+  `test@example.invalid`-style strings no longer satisfy it, and real
+  boundary-value tests without keywords now do.
+- `boundary_coverage` with `covered: true` and empty `cases` no longer
+  satisfies SG-BOUND-01.
+
+Issue #1:
+
+- README quickstart uses a virtualenv (system pip hits PEP 668).
+- Specification signal in scan comes only from documentation unchanged
+  in the scanned commit/range; same-commit README/docs no longer count
+  as an independent spec.
+- `scan --evidence FILE` merges external evidence (e.g. independent
+  review with provenance) into the scan case, so co-changed PRs can
+  cure the independence finding. Code-only refactors with unchanged
+  tests passing on both sides record pass-to-pass regression evidence
+  satisfying SG-FTP-01 for that change shape. README states scan's
+  advisory stance as a CI gate plainly; this repo's CI gained an
+  advisory (`continue-on-error`) self-scan job.
+- Claim scope is judged (SG-SCOPE-01): broad/universal claim language
+  or declared broad `scope` requires specification and test evidence
+  scoped to match, otherwise withheld. Narrow claims unaffected.
+- Mutation severity cliff removed: low mutation score withholds (weak
+  evidence), never contradicts. **Eval expectation change:** the three
+  `mutation-low-*` synthetic cases move from `contradicted` to
+  `withheld` (confusion now contradicted 5 / supported 8 / withheld
+  23) — justified because a poor suite does not refute a claim.
+- Evidence artefact references: optional `ref` on every evidence item;
+  supported requires refs on specification and a passing test run
+  (SG-REF-01). Examples and eval fixtures updated with refs (and
+  boundary `cases`, recorded fail-to-pass generators) so their verdicts
+  stand under the stricter rules.
+- Plain scan of an initial commit no longer demands fail-to-pass that
+  cannot exist (no parent → greenfield automatically).
+- `--run-tests` prefers the project environment
+  (`.venv/bin/python -m pytest`, then current interpreter, then PATH
+  pytest) and warns loudly in README, CLI help, and scan output that it
+  executes repo test code — never on untrusted fork PRs without
+  isolation.
+- Provenance self-reporting documented honestly: without a harness
+  recording provenance, `check` is a checklist, not a proof; harness-
+  recorded provenance recommended. No fake fix claimed.
+
 ## 1.0.1 — 2026-12-25
 
 Fixes from an external trial of 1.0.0 (core idea endorsed; scan and

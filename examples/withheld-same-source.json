@@ -9,18 +9,25 @@
       "type": "specification",
       "present": true,
       "source": "issue #42",
-      "derived_from_code": false
+      "derived_from_code": false,
+      "ref": "https://example.invalid/issues/42"
     },
     {
       "type": "test_run",
       "result": "passing",
       "generated_by": "agent-session-1",
       "same_session_as_code": true,
-      "assertion_strength": "strong"
+      "assertion_strength": "strong",
+      "ref": "https://example.invalid/ci/runs/1"
     },
     {
       "type": "boundary_coverage",
-      "covered": true
+      "covered": true,
+      "cases": [
+        "empty input",
+        "zero",
+        "invalid value"
+      ]
     }
   ]
 }

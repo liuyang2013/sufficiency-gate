@@ -9,13 +9,15 @@
       "type": "specification",
       "present": true,
       "source": "issue #42",
-      "derived_from_code": false
+      "derived_from_code": false,
+      "ref": "https://example.invalid/issues/42"
     },
     {
       "type": "test_run",
       "result": "passing",
       "generated_by": "human-reviewer",
-      "derived_from_spec": true
+      "derived_from_spec": true,
+      "ref": "https://example.invalid/ci/runs/1"
     },
     {
       "type": "fail_to_pass",
@@ -24,7 +26,12 @@
     },
     {
       "type": "boundary_coverage",
-      "covered": true
+      "covered": true,
+      "cases": [
+        "empty input",
+        "zero",
+        "invalid value"
+      ]
     }
   ]
 }

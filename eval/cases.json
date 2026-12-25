@@ -15,23 +15,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -54,23 +62,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -93,23 +109,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -132,23 +156,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -171,23 +203,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -210,23 +250,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           }
         ]
       }
@@ -245,23 +293,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -288,22 +344,30 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "agent-1",
-            "same_session_as_code": true
+            "same_session_as_code": true,
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -327,16 +391,23 @@
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -358,23 +429,31 @@
           {
             "type": "specification",
             "present": true,
-            "derived_from_code": true
+            "derived_from_code": true,
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -395,23 +474,31 @@
         "evidence": [
           {
             "type": "specification",
-            "present": false
+            "present": false,
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -434,16 +521,23 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -466,23 +560,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "unknown",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -505,17 +607,24 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "agent-1",
-            "same_session_as_code": true
+            "same_session_as_code": true,
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -538,18 +647,25 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "agent-1",
             "derived_from_spec": false,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -572,22 +688,30 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -610,18 +734,25 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -644,14 +775,16 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
@@ -660,7 +793,12 @@
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -683,14 +821,16 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
@@ -699,7 +839,12 @@
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -722,7 +867,8 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
@@ -730,16 +876,23 @@
             "generated_by": "human",
             "derived_from_spec": true,
             "assertion_strength": "strong",
-            "weak_assertions": true
+            "weak_assertions": true,
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -762,23 +915,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "weak"
+            "assertion_strength": "weak",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -801,19 +962,22 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "mutation",
@@ -836,19 +1000,22 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
@@ -875,23 +1042,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -914,23 +1089,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -953,23 +1136,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1003,7 +1194,8 @@
           {
             "type": "test_run",
             "result": "passing",
-            "generated_by": "human"
+            "generated_by": "human",
+            "ref": "https://example.invalid/ci/runs/1"
           }
         ]
       }
@@ -1022,23 +1214,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "failing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1061,14 +1261,16 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
@@ -1077,7 +1279,12 @@
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1100,23 +1307,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1143,23 +1358,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1175,7 +1398,7 @@
     },
     {
       "name": "mutation-low-0",
-      "expected": "contradicted",
+      "expected": "withheld",
       "case": {
         "claim": {
           "statement": "Synthetic research-code change is correct.",
@@ -1187,23 +1410,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1214,7 +1445,7 @@
     },
     {
       "name": "mutation-low-1",
-      "expected": "contradicted",
+      "expected": "withheld",
       "case": {
         "claim": {
           "statement": "Synthetic research-code change is correct.",
@@ -1226,23 +1457,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1253,7 +1492,7 @@
     },
     {
       "name": "mutation-low-2",
-      "expected": "contradicted",
+      "expected": "withheld",
       "case": {
         "claim": {
           "statement": "Synthetic research-code change is correct.",
@@ -1265,23 +1504,31 @@
             "type": "specification",
             "present": true,
             "derived_from_code": false,
-            "source": "synthetic issue"
+            "source": "synthetic issue",
+            "ref": "https://example.invalid/issues/42"
           },
           {
             "type": "test_run",
             "result": "passing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",
@@ -1305,16 +1552,23 @@
             "result": "failing",
             "generated_by": "human",
             "derived_from_spec": true,
-            "assertion_strength": "strong"
+            "assertion_strength": "strong",
+            "ref": "https://example.invalid/ci/runs/1"
           },
           {
             "type": "fail_to_pass",
             "result": "fails_old_passes_new",
-            "check_generated_independently": true
+            "check_generated_independently": true,
+            "generated_by": "human-reviewer"
           },
           {
             "type": "boundary_coverage",
-            "covered": true
+            "covered": true,
+            "cases": [
+              "empty input",
+              "zero",
+              "invalid value"
+            ]
           },
           {
             "type": "mutation",

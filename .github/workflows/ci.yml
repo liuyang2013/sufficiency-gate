@@ -27,3 +27,28 @@ jobs:
           sufficiency-gate check examples/withheld-same-source.json || test $? -eq 2
           sufficiency-gate check examples/contradicted.json || test $? -eq 3
           sufficiency-gate check examples/withheld-missing-spec.json || test $? -eq 2
+  # Advisory dogfood: scan our own latest change with the gate itself.
+  # continue-on-error because scan is advisory (see README): it often
+  # withholds on normal PRs until provenance is supplied, and that
+  # signal should be visible, not a red build. NOTE: --run-tests
+  # executes test code; this job runs on our own repo's code only.
+  # Do not copy this pattern onto untrusted fork PRs without isolation.
+  self-scan:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (no dependencies)
+        run: pip install -e .
+      - name: Advisory self-scan (dogfood)
+        run: |
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            sufficiency-gate scan --repo . --base HEAD~1 --run-tests || true
+          else
+            sufficiency-gate scan --repo . --run-tests || true
+          fi

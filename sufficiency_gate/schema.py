@@ -22,12 +22,16 @@ class SchemaError(ValueError):
     """Raised when a case does not match the documented schema."""
 
 
-CLAIM_FIELDS = {"statement", "type", "code_generated_by", "changed_files"}
+CLAIM_FIELDS = {"statement", "type", "code_generated_by", "changed_files", "scope"}
+
+SCOPE_VALUES = {"narrow", "broad", "universal"}
 
 # evidence type -> {field: kind}; kind in
 # bool | str | str_or_null | number01 | list_str | ("enum", {...})
 EVIDENCE_SCHEMA: dict[str, dict] = {
     "specification": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "present": "bool",
         "derived_from_code": "bool",
         "source": "str",
@@ -35,6 +39,8 @@ EVIDENCE_SCHEMA: dict[str, dict] = {
         "detail": "str",
     },
     "test_run": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "result": ("enum", {"passing", "failing", "unknown", "contradicts_claim"}),
         "generated_by": "str_or_null",
         "same_session_as_code": "bool",
@@ -47,6 +53,8 @@ EVIDENCE_SCHEMA: dict[str, dict] = {
         "detail": "str",
     },
     "fail_to_pass": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "result": ("enum", {"fails_old_passes_new", "passes_on_both",
                             "fails_on_new", "unknown", "not_applicable",
                             "contradicts_claim"}),
@@ -54,20 +62,30 @@ EVIDENCE_SCHEMA: dict[str, dict] = {
         "generated_by": "str_or_null",
         "same_session_as_code": "bool",
         "reason": "str",
+        "not_applicable_reason": ("enum", {"greenfield", "new_module",
+                                           "no_prior_implementation"}),
+        "no_parent_commit": "bool",
+        "regression_evidence": "bool",
         "detail": "str",
     },
     "boundary_coverage": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "covered": "bool",
         "cases": "list_str",
         "generated_by": "str_or_null",
         "detail": "str",
     },
     "mutation": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "score": "number01",
         "generated_by": "str_or_null",
         "detail": "str",
     },
     "independent_review": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "result": ("enum", {"approves", "rejects", "unknown", "contradicts_claim"}),
         "generated_by": "str_or_null",
         "reviewer": "str_or_null",
@@ -75,6 +93,8 @@ EVIDENCE_SCHEMA: dict[str, dict] = {
         "detail": "str",
     },
     "replication": {
+        "ref": "str",
+        "scope": ("enum", SCOPE_VALUES),
         "result": ("enum", {"supports_claim", "contradicts_claim", "unknown"}),
         "generated_by": "str_or_null",
         "detail": "str",
@@ -141,6 +161,8 @@ def validate_case(case) -> dict:
         _check("str_or_null", claim["code_generated_by"], "claim.code_generated_by")
     if "changed_files" in claim:
         _check("list_str", claim["changed_files"], "claim.changed_files")
+    if "scope" in claim:
+        _check(("enum", SCOPE_VALUES), claim["scope"], "claim.scope")
 
     evidence = case.get("evidence", [])
     if not isinstance(evidence, list):

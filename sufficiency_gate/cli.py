@@ -71,10 +71,16 @@ def main(argv: list[str] | None = None) -> int:
     p_scan.add_argument("--commit", default=None,
                         help="scan this commit instead of HEAD")
     p_scan.add_argument("--run-tests", action="store_true",
-                        help="execute the repo's test suite at the target and at "
-                             "the base/parent (fail-to-pass). Only on repos whose "
-                             "test code you trust. This is the CI mode; without it "
-                             "the verdict is provisional.")
+                        help="WARNING: EXECUTES the repo's test code (suite at "
+                             "target, target tests overlaid on base/parent for "
+                             "fail-to-pass). Never run on untrusted code, e.g. "
+                             "fork pull requests, without isolation. This is "
+                             "the CI mode; without it the verdict is provisional.")
+    p_scan.add_argument("--evidence", default=None, metavar="FILE",
+                        help="JSON file with external evidence to merge into "
+                             "the scan case (a case object, {'evidence': [...]}, "
+                             "or a bare list) — e.g. an independent_review with "
+                             "recorded provenance to cure a co-change finding")
     p_scan.add_argument("--timeout", type=int, default=120,
                         help="test execution timeout in seconds (default: 120)")
     p_scan.add_argument("--json", action="store_true", help="machine-readable output")
@@ -94,10 +100,21 @@ def main(argv: list[str] | None = None) -> int:
                   else _render(data))
             return EXIT_CODES[verdict.verdict]
 
+        extra_evidence = None
+        if args.evidence:
+            payload = json.loads(Path(args.evidence).read_text(encoding="utf-8"))
+            if isinstance(payload, list):
+                extra_evidence = payload
+            elif isinstance(payload, dict) and isinstance(payload.get("evidence"), list):
+                extra_evidence = payload["evidence"]
+            else:
+                raise ValueError("--evidence file must be a list of evidence "
+                                 "items or an object with an 'evidence' list")
         case, observations = scan_repo(args.repo, base=args.base,
                                        commit=args.commit,
                                        run_tests=args.run_tests,
-                                       timeout=args.timeout)
+                                       timeout=args.timeout,
+                                       extra_evidence=extra_evidence)
         if case is None:
             data = {"verdict": "out_of_scope", "scan_observations": observations}
             if args.json:

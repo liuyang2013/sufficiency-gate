@@ -13,7 +13,8 @@ sys.path.insert(0, str(ROOT))
 
 from sufficiency_gate import SchemaError, evaluate, verify_receipt  # noqa: E402
 from sufficiency_gate.cli import main  # noqa: E402
-from sufficiency_gate.scan import scan_repo  # noqa: E402
+from sufficiency_gate.scan import (  # noqa: E402
+    _python_candidates, boundary_signals, count_assertions, scan_repo)
 
 
 def good_case():
@@ -21,12 +22,16 @@ def good_case():
         "claim": {"statement": "Synthetic change is correct.",
                   "type": "code_correctness", "code_generated_by": "agent-1"},
         "evidence": [
-            {"type": "specification", "present": True, "derived_from_code": False},
+            {"type": "specification", "present": True, "derived_from_code": False,
+             "ref": "https://example.invalid/issues/42"},
             {"type": "test_run", "result": "passing", "generated_by": "human",
-             "derived_from_spec": True, "assertion_strength": "strong"},
+             "derived_from_spec": True, "assertion_strength": "strong",
+             "ref": "https://example.invalid/ci/runs/1"},
             {"type": "fail_to_pass", "result": "fails_old_passes_new",
-             "check_generated_independently": True},
-            {"type": "boundary_coverage", "covered": True},
+             "check_generated_independently": True,
+             "generated_by": "human"},
+            {"type": "boundary_coverage", "covered": True,
+             "cases": ["empty input", "zero", "invalid value"]},
         ],
     }
 
@@ -165,10 +170,14 @@ class AggregationTests(unittest.TestCase):
         self.assertEqual(evaluate(case).verdict, "supported")
 
     def test_lowest_mutation_score_governs(self):
+        # 1.0.2: low mutation withholds (weak evidence), never contradicts.
         case = good_case()
         case["evidence"].append({"type": "mutation", "score": 0.95})
         case["evidence"].append({"type": "mutation", "score": 0.1})
-        self.assertEqual(evaluate(case).verdict, "contradicted")
+        v = evaluate(case)
+        self.assertEqual(v.verdict, "withheld")
+        self.assertTrue(any(f.rule == "SG-MUT-01" and f.severity == "missing"
+                            for f in v.findings))
 
 
 class IndependenceBypassTests(unittest.TestCase):
@@ -180,7 +189,8 @@ class IndependenceBypassTests(unittest.TestCase):
                                "generated_by": "agent-1",
                                "same_session_as_code": True,
                                "derived_from_spec": True,
-                               "assertion_strength": "strong"}
+                               "assertion_strength": "strong",
+                               "ref": "https://example.invalid/ci/runs/1"}
         return case
 
     def test_derived_from_spec_does_not_cure_same_session(self):
@@ -383,12 +393,14 @@ class ScanFixTests(unittest.TestCase):
             ind = [f for f in v.findings if f.rule == "SG-IND-01"]
             self.assertTrue(ind and "possible" in ind[0].message)
 
-    def test_docs_in_repo_satisfy_spec_signal(self):
+    def test_preexisting_docs_satisfy_spec_signal(self):
+        # 1.0.2: only docs unchanged in the scanned commit count.
         with tempfile.TemporaryDirectory() as tmp:
             repo = _git_repo(tmp, [
-                ({"README.md": "# Tool\n", "docs/rules.md": "# Rules\n",
-                  "mod.py": "def f(x):\n    return x + 1\n",
-                  "test_mod.py": STRONG_TESTS}, "initial"),
+                ({"README.md": "# Tool\n", "docs/rules.md": "# Rules\n"},
+                 "docs first"),
+                ({"mod.py": "def f(x):\n    return x + 1\n",
+                  "test_mod.py": STRONG_TESTS}, "implement"),
             ])
             case, _ = scan_repo(repo)
             v = evaluate(case)
@@ -450,6 +462,254 @@ class ScanFixTests(unittest.TestCase):
             run = [e for e in case["evidence"] if e["type"] == "test_run"][0]
             self.assertLessEqual(run["weak_assertion_ratio"], 0.5)
             self.assertEqual(evaluate(case).verdict, "supported")
+
+
+class Issue2RegressionTests(unittest.TestCase):
+    """Public trial issue #2 against 1.0.1."""
+
+    def test_weak_assertion_not_double_counted(self):
+        # assert True matches two textual weak patterns; count once.
+        total, weak = count_assertions(
+            "def test_x():\n    assert True\n    assert f(1) == 2\n")
+        self.assertEqual((total, weak), (2, 1))
+        self.assertEqual(weak / total, 0.5)
+
+    def test_half_weak_suite_scan_ratio_half_no_crash(self):
+        tests = ("import unittest\nfrom mod import f\n\n"
+                 "class TestF(unittest.TestCase):\n"
+                 "    def test_a(self):\n        assert True\n"
+                 "    def test_b(self):\n        self.assertEqual(f(1), 2)\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _git_repo(tmp, [
+                ({"README.md": "# Spec\n", "test_mod.py": tests}, "tests"),
+                ({"mod.py": "def f(x):\n    return x + 1\n"}, "implement"),
+            ])
+            case, observations = scan_repo(repo)  # must not crash on schema
+            run = [e for e in case["evidence"] if e["type"] == "test_run"][0]
+            self.assertEqual(run["weak_assertion_ratio"], 0.5)
+            self.assertTrue(any("ratio 0.50" in o for o in observations))
+
+    def test_ftp_explicit_not_independent_always_wins(self):
+        case = good_case()
+        case["claim"].pop("code_generated_by")
+        case["evidence"][1] = {"type": "test_run", "result": "passing",
+                               "same_session_as_code": True,
+                               "assertion_strength": "strong",
+                               "ref": "https://example.invalid/ci/1"}
+        case["evidence"][2] = {"type": "fail_to_pass",
+                               "result": "fails_old_passes_new",
+                               "check_generated_independently": False,
+                               "generated_by": "session-1"}
+        v = evaluate(case)
+        self.assertEqual(v.verdict, "withheld")
+        self.assertTrue(any(f.rule == "SG-IND-01" for f in v.findings))
+
+    def test_ftp_unknown_provenance_not_independent(self):
+        # Flag alone, no recorded generator: not an independent oracle.
+        case = good_case()
+        case["evidence"][1] = {"type": "test_run", "result": "passing",
+                               "generated_by": "agent-1",
+                               "same_session_as_code": True,
+                               "assertion_strength": "strong",
+                               "ref": "https://example.invalid/ci/1"}
+        case["evidence"][2] = {"type": "fail_to_pass",
+                               "result": "fails_old_passes_new",
+                               "check_generated_independently": True}
+        self.assertEqual(evaluate(case).verdict, "withheld")
+        # Arbitrary name, code generator unrecorded, same-source tests:
+        # difference cannot be demonstrated.
+        case["claim"].pop("code_generated_by")
+        case["evidence"][1].pop("generated_by")
+        case["evidence"][2]["generated_by"] = "someone"
+        self.assertEqual(evaluate(case).verdict, "withheld")
+
+    def test_scan_overlay_fail_to_pass_same_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _git_repo(tmp, [
+                ({"README.md": "# Spec: f(x) returns x + 1.\n",
+                  "mod.py": "def f(x):\n    return x\n",
+                  "test_mod.py": "import unittest\nfrom mod import f\n\n"
+                                 "class TestF(unittest.TestCase):\n"
+                                 "    def test_basic(self):\n"
+                                 "        self.assertEqual(f(1), 1)\n"},
+                 "old behaviour"),
+                ({"mod.py": "def f(x):\n    return x + 1\n",
+                  "test_mod.py": STRONG_TESTS}, "new behaviour + tests"),
+            ])
+            case, observations = scan_repo(repo, run_tests=True)
+            ftp = [e for e in case["evidence"] if e["type"] == "fail_to_pass"][0]
+            # Base suite passed on its own; only the overlay of the new
+            # tests onto old code discriminates.
+            self.assertEqual(ftp["result"], "fails_old_passes_new")
+            self.assertIn("overlay", ftp["detail"])
+            self.assertTrue(any("overlay" in o for o in observations))
+
+    def test_greenfield_enum_and_synonyms(self):
+        for ftp in ({"type": "fail_to_pass", "result": "not_applicable",
+                     "not_applicable_reason": "new_module"},
+                    {"type": "fail_to_pass", "result": "not_applicable",
+                     "not_applicable_reason": "no_prior_implementation"},
+                    {"type": "fail_to_pass", "result": "not_applicable",
+                     "reason": "brand-new module, written from scratch"},
+                    {"type": "fail_to_pass", "result": "not_applicable",
+                     "reason": "no prior implementation exists"}):
+            case = good_case()
+            case["evidence"][2] = ftp
+            self.assertEqual(evaluate(case).verdict, "supported", ftp)
+
+    def test_boundary_keyword_gaming_rejected(self):
+        gaming = ("# boundary empty zero negative invalid\n"
+                  "def test_x():\n"
+                  "    data = {'boundary_coverage': 'empty zero',\n"
+                  "            'email': 'test@example.invalid'}\n"
+                  "    assert data['boundary_coverage'] == 'empty zero'\n")
+        self.assertEqual(boundary_signals(gaming), [])
+        real = ("def test_x():\n    assert f(0) == 1\n"
+                "    assert f(-1) == 0\n    assert f(None) is None\n")
+        signals = boundary_signals(real)
+        self.assertTrue(any("zero" in s for s in signals))
+        self.assertTrue(any("-1" in s for s in signals))
+
+    def test_boundary_covered_without_cases_withheld(self):
+        case = good_case()
+        case["evidence"][3] = {"type": "boundary_coverage",
+                               "covered": True, "cases": []}
+        v = evaluate(case)
+        self.assertEqual(v.verdict, "withheld")
+        self.assertTrue(any(f.rule == "SG-BOUND-01" for f in v.findings))
+
+
+class Issue1RegressionTests(unittest.TestCase):
+    """Public trial issue #1 against 1.0.1."""
+
+    def test_readme_quickstart_uses_venv(self):
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("python3 -m venv .venv", readme)
+        self.assertIn("PEP 668", readme)
+
+    def test_same_commit_docs_not_independent_spec(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _git_repo(tmp, [
+                ({"README.md": "# Tool\n", "docs/rules.md": "# Rules\n",
+                  "mod.py": "def f(x):\n    return x + 1\n",
+                  "test_mod.py": STRONG_TESTS}, "initial"),
+            ])
+            case, observations = scan_repo(repo)
+            v = evaluate(case)
+            self.assertTrue(any(f.rule == "SG-SPEC-01" for f in v.findings))
+            self.assertTrue(any("same" in o and "independent" in o
+                                for o in observations))
+
+    def test_scan_evidence_merges_and_cures_co_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _git_repo(tmp, [
+                ({"README.md": "# Spec: f(x) returns x + 1.\n"}, "spec"),
+                ({"mod.py": "def f(x):\n    return x + 1\n",
+                  "test_mod.py": STRONG_TESTS}, "implement + tests"),
+            ])
+            review = [{"type": "independent_review", "result": "approves",
+                       "reviewer": "human-reviewer",
+                       "ref": "https://example.invalid/reviews/1"}]
+            case, _ = scan_repo(repo, run_tests=True, extra_evidence=review)
+            self.assertEqual(evaluate(case).verdict, "supported")
+            # CLI --evidence route
+            ev_path = Path(tmp) / "evidence.json"
+            ev_path.write_text(json.dumps({"evidence": review}))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = main(["scan", "--repo", str(repo), "--run-tests",
+                             "--evidence", str(ev_path), "--json"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out.getvalue())["verdict"], "supported")
+
+    def test_code_only_refactor_pass_to_pass_regression(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _git_repo(tmp, [
+                ({"README.md": "# Spec: f(x) returns x + 1.\n",
+                  "test_mod.py": STRONG_TESTS}, "spec and tests"),
+                ({"mod.py": "def f(x):\n    return x + 1\n"}, "implement"),
+                ({"mod.py": "def f(x):\n    y = x\n    return y + 1\n"},
+                 "refactor, behaviour unchanged"),
+            ])
+            case, _ = scan_repo(repo, run_tests=True)
+            ftp = [e for e in case["evidence"] if e["type"] == "fail_to_pass"][0]
+            self.assertEqual(ftp["result"], "passes_on_both")
+            self.assertTrue(ftp.get("regression_evidence"))
+            v = evaluate(case)
+            self.assertEqual(v.verdict, "supported")
+            self.assertTrue(any("Pass-to-pass regression" in f.message
+                                for f in v.findings))
+
+    def test_ci_advisory_self_scan_and_readme_stance(self):
+        workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+        self.assertIn("continue-on-error: true", workflow)
+        self.assertIn("scan", workflow)
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("advisory", readme.lower())
+
+    def test_broad_claim_scope_withheld(self):
+        case = good_case()
+        case["claim"]["statement"] = (
+            "The entire billing system is correct for all customers, "
+            "currencies and tax regimes.")
+        v = evaluate(case)
+        self.assertEqual(v.verdict, "withheld")
+        self.assertTrue(any(f.rule == "SG-SCOPE-01" for f in v.findings))
+        # Declared broad scope with evidence scoped to match: supported.
+        case["claim"]["scope"] = "broad"
+        case["evidence"][0]["scope"] = "broad"
+        case["evidence"][1]["scope"] = "broad"
+        self.assertEqual(evaluate(case).verdict, "supported")
+        # Narrow claims unaffected.
+        self.assertEqual(evaluate(good_case()).verdict, "supported")
+
+    def test_mutation_cliff_removed(self):
+        for score in (0.29, 0.30):
+            case = good_case()
+            case["evidence"].append({"type": "mutation", "score": score})
+            v = evaluate(case)
+            self.assertEqual(v.verdict, "withheld", score)
+            self.assertFalse(any(f.severity == "contradiction"
+                                 for f in v.findings))
+
+    def test_artefact_refs_required_for_supported(self):
+        case = good_case()
+        del case["evidence"][0]["ref"]
+        v = evaluate(case)
+        self.assertEqual(v.verdict, "withheld")
+        self.assertTrue(any(f.rule == "SG-REF-01" for f in v.findings))
+        case = good_case()
+        del case["evidence"][1]["ref"]
+        self.assertEqual(evaluate(case).verdict, "withheld")
+        self.assertEqual(evaluate(good_case()).verdict, "supported")
+
+    def test_plain_scan_initial_commit_no_ftp_demand(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _git_repo(tmp, [
+                ({"mod.py": "def f(x):\n    return x + 1\n",
+                  "test_mod.py": STRONG_TESTS}, "initial"),
+            ])
+            case, observations = scan_repo(repo)  # plain, no --run-tests
+            v = evaluate(case)
+            self.assertFalse(any(f.rule == "SG-FTP-01"
+                                 and f.severity == "missing"
+                                 for f in v.findings))
+            self.assertTrue(any("Initial commit" in o for o in observations))
+
+    def test_runner_prefers_project_venv_and_warns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / ".venv" / "bin").mkdir(parents=True)
+            (repo / ".venv" / "bin" / "python").symlink_to(sys.executable)
+            candidates = _python_candidates(repo)
+            self.assertTrue(candidates[0].endswith(".venv/bin/python"))
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("fork", readme.lower())
+        self.assertIn("untrusted", readme.lower())
+
+    def test_provenance_checklist_caveat_documented(self):
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("checklist", readme.lower())
+        self.assertIn("harness", readme.lower())
 
 
 if __name__ == "__main__":

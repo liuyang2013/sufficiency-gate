@@ -9,19 +9,22 @@
       "type": "specification",
       "present": true,
       "source": "issue #42 acceptance criteria",
-      "derived_from_code": false
+      "derived_from_code": false,
+      "ref": "https://example.invalid/issues/42"
     },
     {
       "type": "test_run",
       "result": "passing",
       "generated_by": "human-reviewer",
       "derived_from_spec": true,
-      "assertion_strength": "strong"
+      "assertion_strength": "strong",
+      "ref": "https://example.invalid/ci/runs/1"
     },
     {
       "type": "fail_to_pass",
       "result": "fails_old_passes_new",
-      "check_generated_independently": true
+      "check_generated_independently": true,
+      "generated_by": "human-reviewer"
     },
     {
       "type": "boundary_coverage",
