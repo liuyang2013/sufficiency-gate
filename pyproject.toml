@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sufficiency-gate"
+version = "1.0.0"
+description = "Evidence-sufficiency gate for AI-assisted research software: supported / contradicted / withheld verdicts with receipts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "liuyang2013" }]
+keywords = ["research-software", "verification", "llm", "testing", "oracle-problem", "evidence"]
+
+[project.scripts]
+sufficiency-gate = "sufficiency_gate.cli:main"
+
+[tool.setuptools]
+packages = ["sufficiency_gate"]

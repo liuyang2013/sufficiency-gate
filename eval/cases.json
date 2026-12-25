@@ -1,0 +1,1327 @@
+{
+  "description": "Synthetic cases; expected verdicts by construction. Proves implementation consistency, not real-world accuracy.",
+  "cases": [
+    {
+      "name": "all-good",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-good-0",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.61
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-good-1",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.75
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-good-2",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-good-3",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-mutation",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "independent-review-approves",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          },
+          {
+            "type": "independent_review",
+            "result": "approves"
+          }
+        ]
+      }
+    },
+    {
+      "name": "same-source-but-independent-ftp",
+      "expected": "supported",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "agent-1",
+            "same_session_as_code": true
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-spec",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "spec-derived-from-code",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": true
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "spec-absent-flag",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": false
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-tests",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "test-result-unknown",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "unknown",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "same-source-no-oracle",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "agent-1",
+            "same_session_as_code": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "same-generator-name",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "agent-1",
+            "derived_from_spec": false,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown-provenance",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-ftp",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "ftp-passes-both",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "passes_on_both",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "ftp-unknown",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "unknown",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "weak-assertions",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong",
+            "weak_assertions": true
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "weak-strength",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "weak"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-boundary",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "boundary-uncovered",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": false
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-mid-0",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-mid-1",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-mid-2",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.59
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty-evidence",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": []
+      }
+    },
+    {
+      "name": "only-passing-tests",
+      "expected": "withheld",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tests-failing",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "failing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "ftp-fails-new",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_on_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "review-rejects",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          },
+          {
+            "type": "independent_review",
+            "result": "rejects"
+          }
+        ]
+      }
+    },
+    {
+      "name": "explicit-contradiction",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          },
+          {
+            "type": "replication",
+            "result": "contradicts_claim",
+            "detail": "synthetic replication diverged"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-low-0",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-low-1",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "mutation-low-2",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "specification",
+            "present": true,
+            "derived_from_code": false,
+            "source": "synthetic issue"
+          },
+          {
+            "type": "test_run",
+            "result": "passing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.29
+          }
+        ]
+      }
+    },
+    {
+      "name": "contradiction-beats-missing",
+      "expected": "contradicted",
+      "case": {
+        "claim": {
+          "statement": "Synthetic research-code change is correct.",
+          "type": "code_correctness",
+          "code_generated_by": "agent-1"
+        },
+        "evidence": [
+          {
+            "type": "test_run",
+            "result": "failing",
+            "generated_by": "human",
+            "derived_from_spec": true,
+            "assertion_strength": "strong"
+          },
+          {
+            "type": "fail_to_pass",
+            "result": "fails_old_passes_new",
+            "check_generated_independently": true
+          },
+          {
+            "type": "boundary_coverage",
+            "covered": true
+          },
+          {
+            "type": "mutation",
+            "score": 0.8
+          }
+        ]
+      }
+    }
+  ]
+}

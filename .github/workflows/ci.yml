@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (no dependencies)
+        run: pip install -e .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Synthetic evaluation
+        run: python eval/run_eval.py
+      - name: Examples smoke test
+        run: |
+          sufficiency-gate check examples/supported.json
+          sufficiency-gate check examples/withheld-same-source.json || test $? -eq 2
+          sufficiency-gate check examples/contradicted.json || test $? -eq 3
+          sufficiency-gate check examples/withheld-missing-spec.json || test $? -eq 2

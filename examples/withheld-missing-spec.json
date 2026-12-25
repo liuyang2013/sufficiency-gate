@@ -1,0 +1,23 @@
+{
+  "claim": {
+    "statement": "The data-cleaning function handles missing values correctly, as shown by its tests.",
+    "type": "code_correctness",
+    "code_generated_by": "agent-session-1"
+  },
+  "evidence": [
+    {
+      "type": "test_run",
+      "result": "passing",
+      "generated_by": "human-reviewer"
+    },
+    {
+      "type": "fail_to_pass",
+      "result": "fails_old_passes_new",
+      "check_generated_independently": true
+    },
+    {
+      "type": "boundary_coverage",
+      "covered": true
+    }
+  ]
+}
