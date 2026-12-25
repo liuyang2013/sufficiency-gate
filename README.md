@@ -27,10 +27,13 @@ test author saw the implementation — is a first-class input, not metadata.
 
 ## Quickstart (5 minutes)
 
-Requires Python 3.10+. No dependencies.
+Requires Python 3.10+. No runtime dependencies (standard library only).
+Installing still uses setuptools build isolation, so `pip install -e .`
+may need network access or a cached setuptools; offline, run it in place
+with `python -m sufficiency_gate ...` instead.
 
 ```bash
-git clone <this-repo> sufficiency-gate
+git clone https://github.com/liuyang2013/sufficiency-gate.git
 cd sufficiency-gate
 pip install -e .
 
@@ -46,14 +49,14 @@ Verdict: WITHHELD
 Claim: The data-cleaning function handles missing values correctly, as shown by its tests.
 
 Findings:
-  [SG-IND-01] (missing) Tests and code share a source (same generator/session): the test oracle is contaminated, so a green run may only prove the code does what the tests ask.
+  [SG-IND-01] (missing) Tests are recorded as sharing a source with the code (same generator/session): the test oracle may be contaminated, so a green run may only prove the code does what the tests ask. A derived_from_spec declaration does not cure a same-source record.
   [SG-FTP-01] (missing) No fail-to-pass evidence: no check has been shown to fail on the old code and pass on the new code.
 
 Missing evidence — answer these before claiming:
   ? Is there a check written independently of the code (from the spec, by a different author/model, or blind to the implementation)?
   ? Does at least one check fail before the change and pass after it?
 
-Receipt: sha256:78d078bc93478d08110a75e4632b4853e1e1b2ae194dcc55922fd53f1ca0f328  (rules 1.0.0)
+Receipt: sha256:676e82a91c73bf44fc9a35156596ccd766fc94d3495a457934ef34be67585861  (rules 1.0.1)
 A receipt proves integrity/replay of this judgment, not that the claim is true.
 exit=2
 ```
@@ -63,23 +66,38 @@ sufficiency-gate check examples/supported.json        # exit 0
 sufficiency-gate check examples/contradicted.json     # exit 3
 sufficiency-gate check examples/withheld-missing-spec.json --json
 
-# Zero-config: extract provenance signals from a git repo and gate them
+# Zero-config: extract signals from a git repo and gate them.
+# Without --run-tests the verdict is provisional (prompt only, not a gate):
 sufficiency-gate scan --repo /path/to/repo
-sufficiency-gate scan --repo /path/to/repo --base main --json
+sufficiency-gate scan --repo /path/to/repo --commit HEAD~3
+# CI mode: actually run the suite at the target and base/parent refs
+# (executes the repo's test code — only on repos you trust):
+sufficiency-gate scan --repo /path/to/repo --base main --run-tests
 ```
 
-Exit codes: `0` supported, `2` withheld, `3` contradicted, `1` error —
-so it drops into CI or a pre-commit hook as a gate.
+Exit codes: `0` supported (or out-of-scope scan), `2` withheld,
+`3` contradicted, `1` error — including CLI usage errors, so CI can tell
+"evidence insufficient" apart from "command written wrong". Use
+`check`, or `scan --run-tests`, as a CI gate; plain `scan` is a prompt.
 
 ## How verdicts work
 
 A case is JSON: a claim plus evidence items (specification, test run,
 fail-to-pass result, boundary coverage, mutation score, independent
-review), each with provenance. The engine applies the documented rules
-in [docs/rules.md](docs/rules.md). Headline rules:
+review), each with provenance. Cases are schema-validated strictly
+([docs/schema.md](docs/schema.md) has the field reference and a
+template); malformed evidence is an error, not weak evidence. All
+evidence items count: any failing run contradicts, one good
+specification satisfies, the lowest mutation score governs. The engine
+applies the documented rules in [docs/rules.md](docs/rules.md).
+Headline rules:
 
-- **SG-IND-01 (independence):** tests sharing a generator/session with
-  the code do not count as an oracle unless an independent check exists.
+- **SG-IND-01 (independence):** tests recorded as sharing a
+  generator/session with the code do not count as an oracle unless
+  independent evidence exists. Provenance beats declarations:
+  `derived_from_spec: true` does not cure a same-source record, and a
+  check/review from the code's own generator is not independent however
+  it is labelled.
 - **SG-SPEC-01:** intended behaviour must be stated independently of
   the implementation.
 - **SG-FTP-01:** at least one check must fail on the old code and pass
@@ -87,10 +105,15 @@ in [docs/rules.md](docs/rules.md). Headline rules:
 - **SG-WEAK-01 / SG-BOUND-01 / SG-MUT-01:** weak assertions, missing
   boundary coverage, and low mutation scores downgrade or contradict.
 
-`scan` mode needs no case file: it inspects a commit (or `base..HEAD`)
-for code+test co-changes, weak assertions, and missing spec references,
-builds a case internally, and gates it. Scan does not run your tests,
-so a scan verdict is at best a prompt to collect real evidence.
+`scan` mode needs no case file: it inspects a commit (`--commit REF`,
+default HEAD, or `base..target`) for code+test co-changes (a possible-
+contamination signal, never stated as fact; commit author is not
+generator provenance), assertion-strength ratio, boundary-test signals,
+and specification/documentation presence, builds a case internally, and
+gates it. A change touching no Python code or tests is out of scope —
+no claim is invented for it. Without `--run-tests` the verdict is
+provisional; with it, the suite actually runs at both refs and the
+verdict can be supported or contradicted on real results.
 
 ## Evaluation
 
@@ -112,9 +135,14 @@ pull requests is future work, and the honest open question for this tool.
   they are versioned (`rules_version`) so judgments stay reproducible
   when rules change.
 - Scan heuristics are Python/pytest-focused and shallow: co-change is a
-  signal of possible contamination, not proof of it.
-- The gate is only as honest as the provenance you feed it. Garbage
-  provenance in, confident verdict out.
+  signal of possible contamination, not proof of it; documentation
+  presence counts as a specification signal without assessing quality;
+  boundary signals are keyword matches in test files.
+- The gate is only as honest as the provenance you feed it. It now
+  refuses self-declared independence that contradicts recorded
+  provenance, but provenance recorded dishonestly in the first place
+  still produces a confident verdict. Provenance should be recorded by
+  the workflow (CI/agent harness), not hand-filled afterwards.
 - Withheld is a feature, but an over-eager gate that withholds
   everything is useless; thresholds (e.g. mutation score) are initial
   guesses awaiting real-world calibration.
