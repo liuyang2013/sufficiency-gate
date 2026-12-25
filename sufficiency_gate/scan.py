@@ -43,6 +43,7 @@ claim: scan returns ``(None, observations)`` instead of inventing a
 from __future__ import annotations
 
 import ast
+import os
 import re
 import shutil
 import subprocess
@@ -238,6 +239,16 @@ def boundary_signals(content: str) -> list[str]:
 # --- test execution ---
 
 def _python_candidates(repo: Path) -> list[str]:
+    """Absolute interpreter paths, project venv first.
+
+    The test subprocess runs with cwd inside a temporary worktree, so a
+    relative candidate such as ``.venv/bin/python`` (from a relative
+    ``--repo``, including the default ``.``) would not exist there and
+    crash with ENOENT. ``os.path.abspath`` absolutizes without
+    resolving the venv interpreter symlink itself, which would lose
+    the venv's site-packages.
+    """
+    repo = Path(os.path.abspath(repo))
     candidates = []
     for venv in (".venv", "venv"):
         py = repo / venv / "bin" / "python"
@@ -314,6 +325,8 @@ def _run_at_ref(repo: Path, ref: str, timeout: int,
                                           text=True, timeout=timeout)
                 except subprocess.TimeoutExpired:
                     return "unknown", f"{runner} timed out after {timeout}s at {ref[:12]}"
+                except OSError as exc:
+                    return "unknown", f"{runner} could not start at {ref[:12]}: {exc}"
                 combined += proc.stdout + proc.stderr
                 if proc.returncode != 0:
                     if "pytest" in runner and proc.returncode == 5:
@@ -350,7 +363,10 @@ def scan_repo(repo: str | Path, base: str | None = None,
     if extra_evidence:
         validate_case({"claim": {"statement": "scan", "type": "code_correctness"},
                        "evidence": extra_evidence})
-    repo = Path(repo)
+    # Absolutize up front: test execution happens in a temp worktree
+    # with a different cwd, so any relative repo/venv path would break
+    # there (issue #3). abspath (not resolve) keeps venv symlinks.
+    repo = Path(os.path.abspath(Path(repo).expanduser()))
     target = _resolve(repo, commit or "HEAD")
     if base:
         base_ref = _resolve(repo, base)

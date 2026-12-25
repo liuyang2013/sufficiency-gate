@@ -2,6 +2,7 @@ import contextlib
 import copy
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -710,6 +711,79 @@ class Issue1RegressionTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertIn("checklist", readme.lower())
         self.assertIn("harness", readme.lower())
+
+
+class Issue3RelativeRepoPathTests(unittest.TestCase):
+    """Issue #3: scan --run-tests crashed with a relative --repo
+    (including the default '.') when the repo had a .venv, because
+    the venv interpreter path stayed relative while the test
+    subprocess ran inside a temporary worktree."""
+
+    def _repo_with_tests(self, tmp, with_venv):
+        repo = _git_repo(tmp, [
+            ({"README.md": "# spec\n", "mod.py": "def f(x):\n    return x + 1\n",
+              "test_mod.py": STRONG_TESTS}, "initial"),
+            ({"mod.py": "def f(x):\n    return x + 1  # comment\n"}, "tweak"),
+        ])
+        if with_venv:
+            (repo / ".venv" / "bin").mkdir(parents=True)
+            (repo / ".venv" / "bin" / "python").symlink_to(sys.executable)
+        return repo
+
+    def test_relative_repo_with_venv_run_tests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo_with_tests(tmp, with_venv=True)
+            cwd = os.getcwd()
+            os.chdir(Path(tmp).parent)
+            try:
+                case, observations = scan_repo(
+                    Path(tmp).name, run_tests=True, timeout=60)
+            finally:
+                os.chdir(cwd)
+            self.assertIsNotNone(case)
+            run = [e for e in case["evidence"] if e["type"] == "test_run"][0]
+            self.assertEqual(run["result"], "passing", observations)
+
+    def test_default_dot_repo_with_venv_run_tests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._repo_with_tests(tmp, with_venv=True)
+            cwd = os.getcwd()
+            os.chdir(tmp)
+            try:
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = main(["scan", "--run-tests", "--timeout", "60"])
+            finally:
+                os.chdir(cwd)
+            self.assertIn(code, (0, 2, 3), out.getvalue())
+            self.assertNotIn("No such file", out.getvalue())
+
+    def test_relative_repo_without_venv_run_tests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._repo_with_tests(tmp, with_venv=False)
+            cwd = os.getcwd()
+            os.chdir(Path(tmp).parent)
+            try:
+                case, observations = scan_repo(
+                    Path(tmp).name, run_tests=True, timeout=60)
+            finally:
+                os.chdir(cwd)
+            run = [e for e in case["evidence"] if e["type"] == "test_run"][0]
+            self.assertEqual(run["result"], "passing", observations)
+
+    def test_python_candidates_absolute_for_relative_repo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / ".venv" / "bin").mkdir(parents=True)
+            (repo / ".venv" / "bin" / "python").symlink_to(sys.executable)
+            cwd = os.getcwd()
+            os.chdir(Path(tmp).parent)
+            try:
+                candidates = _python_candidates(Path(tmp).name)
+            finally:
+                os.chdir(cwd)
+            self.assertTrue(all(os.path.isabs(c) for c in candidates))
+            self.assertTrue(candidates[0].endswith(".venv/bin/python"))
 
 
 if __name__ == "__main__":

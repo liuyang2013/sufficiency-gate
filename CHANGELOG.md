@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.3 — 2026-12-25
+
+Fixes GitHub issue #3. Rules version stays 1.0.2 (no rule semantics
+changed), so 1.0.2 receipts still verify.
+
+- `scan --run-tests` no longer crashes with a relative `--repo` path
+  (including the default `.`) when the scanned repo has a `.venv`:
+  the repo path and venv interpreter candidates are absolutized
+  before test execution in the temporary worktree (previously the
+  relative `.venv/bin/python` did not exist there, ENOENT). A runner
+  that fails to start now reports `unknown` instead of crashing.
+
 ## 1.0.2 — 2026-12-25
 
 Fixes from two public GitHub trial issues against 1.0.1 (#1, #2).
