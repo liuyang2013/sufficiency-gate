@@ -252,10 +252,28 @@ def _python_candidates(repo: Path) -> list[str]:
     candidates = []
     for venv in (".venv", "venv"):
         py = repo / venv / "bin" / "python"
-        if py.exists():
+        # A non-executable placeholder is not a candidate: fall through
+        # to the next interpreter instead of reporting could-not-start.
+        if py.exists() and os.access(py, os.X_OK):
             candidates.append(str(py))
     candidates.append(sys.executable)
     return candidates
+
+
+def _python_works(python: str) -> bool:
+    """True only if the interpreter actually starts and exits cleanly.
+
+    An executable-but-broken shim (stale wrapper exiting 127 with no
+    output) passes an existence/executable check yet cannot run tests;
+    treating its exit as a test failure would report infrastructure
+    failure as the claim being contradicted.
+    """
+    try:
+        proc = subprocess.run([python, "-c", "pass"],
+                              capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return proc.returncode == 0
 
 
 def _has_pytest(python: str) -> bool:
@@ -270,7 +288,10 @@ def _has_pytest(python: str) -> bool:
 def _commands(repo: Path, worktree: Path,
               test_files: list[str] | None) -> tuple[list[list[str]], str]:
     """Prefer the project environment's pytest; PATH pytest is last."""
-    for python in _python_candidates(repo):
+    usable = [p for p in _python_candidates(repo) if _python_works(p)]
+    if not usable:
+        return [], "no working Python interpreter found"
+    for python in usable:
         if _has_pytest(python):
             cmd = [python, "-m", "pytest", "-q", "-p", "no:cacheprovider"]
             if test_files:
@@ -282,7 +303,7 @@ def _commands(repo: Path, worktree: Path,
         if test_files:
             cmd += test_files
         return [cmd], "pytest from PATH"
-    python = _python_candidates(repo)[0]
+    python = usable[0]
     if test_files:
         cmds = []
         for tf in test_files:
@@ -318,6 +339,8 @@ def _run_at_ref(repo: Path, ref: str, timeout: int,
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(content, encoding="utf-8")
             cmds, runner = _commands(repo, worktree, test_files)
+            if not cmds:
+                return "unknown", f"{runner} at {ref[:12]}; test outcome unknown"
             combined = ""
             for cmd in cmds:
                 try:
@@ -329,6 +352,18 @@ def _run_at_ref(repo: Path, ref: str, timeout: int,
                     return "unknown", f"{runner} could not start at {ref[:12]}: {exc}"
                 combined += proc.stdout + proc.stderr
                 if proc.returncode != 0:
+                    # Infrastructure failure is not refutation: a runner
+                    # that cannot start (126/127), pytest usage/internal
+                    # errors (2/3/4), or a nonzero exit with no output at
+                    # all says nothing about the claim -> unknown.
+                    if proc.returncode in (126, 127) or not combined.strip():
+                        return "unknown", (f"{runner} could not run at "
+                                           f"{ref[:12]} (exit {proc.returncode}, "
+                                           "no test output); outcome unknown")
+                    if "pytest" in runner and proc.returncode in (2, 3, 4):
+                        return "unknown", (f"{runner} errored at {ref[:12]} "
+                                           f"(pytest exit {proc.returncode}); "
+                                           "outcome unknown")
                     if "pytest" in runner and proc.returncode == 5:
                         return "unknown", f"pytest collected no tests at {ref[:12]}"
                     if "Ran 0 tests" in combined:

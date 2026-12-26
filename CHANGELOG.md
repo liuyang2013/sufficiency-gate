@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.4 — 2026-12-26
+
+Follow-up on issue #3 (1.0.3 retest). Rules version stays 1.0.2.
+
+- A broken venv interpreter is infrastructure failure, not refutation:
+  a non-executable `.venv/bin/python` now falls back to the next
+  interpreter candidate instead of reporting could-not-start, and an
+  executable-but-broken shim (exits 127 with no output) is detected by
+  actually starting each candidate, so it can no longer produce a
+  CONTRADICTED verdict. Runner exits 126/127, pytest usage/internal
+  errors (2/3/4), and nonzero exits with no test output now report
+  `unknown` (withheld), never `failing`.
+
 ## 1.0.3 — 2026-12-25
 
 Fixes GitHub issue #3. Rules version stays 1.0.2 (no rule semantics

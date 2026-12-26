@@ -786,5 +786,41 @@ class Issue3RelativeRepoPathTests(unittest.TestCase):
             self.assertTrue(candidates[0].endswith(".venv/bin/python"))
 
 
+class BrokenInterpreterTests(unittest.TestCase):
+    """Issue #3 follow-up: a broken venv interpreter is infrastructure
+    failure, not refutation. Non-executable -> fall back to the next
+    candidate; executable shim exiting 127 with no output -> unknown,
+    never contradicted/failing."""
+
+    def _repo(self, tmp):
+        return _git_repo(tmp, [
+            ({"README.md": "# spec\n", "mod.py": "def f(x):\n    return x + 1\n",
+              "test_mod.py": STRONG_TESTS}, "initial"),
+            ({"mod.py": "def f(x):\n    return x + 1  # comment\n"}, "tweak"),
+        ])
+
+    def test_nonexecutable_venv_python_falls_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(tmp)
+            (repo / ".venv" / "bin").mkdir(parents=True)
+            (repo / ".venv" / "bin" / "python").write_text("not a python\n")
+            case, observations = scan_repo(repo, run_tests=True, timeout=60)
+            run = [e for e in case["evidence"] if e["type"] == "test_run"][0]
+            self.assertEqual(run["result"], "passing", observations)
+
+    def test_broken_shim_exit127_is_unknown_not_failing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._repo(tmp)
+            (repo / ".venv" / "bin").mkdir(parents=True)
+            shim = repo / ".venv" / "bin" / "python"
+            shim.write_text("#!/bin/sh\nexit 127\n")
+            shim.chmod(0o755)
+            case, observations = scan_repo(repo, run_tests=True, timeout=60)
+            run = [e for e in case["evidence"] if e["type"] == "test_run"][0]
+            # Falls back to a working interpreter, so passing; the key
+            # assertion is it must never read as a failing test run.
+            self.assertNotEqual(run["result"], "failing", observations)
+
+
 if __name__ == "__main__":
     unittest.main()

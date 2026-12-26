@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sufficiency-gate"
-version = "1.0.3"
+version = "1.0.4"
 description = "Evidence-sufficiency gate for AI-assisted research software: supported / contradicted / withheld verdicts with receipts"
 readme = "README.md"
 requires-python = ">=3.10"
